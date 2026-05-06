@@ -1,3 +1,5 @@
+export type RoomType = 'MAIN' | 'WAITING' | 'SCHEDULED' | 'FIXED' | 'BLOCKED' | 'WASTE'
+
 export type Lead = {
   id: string
   contractor_id?: string
@@ -31,7 +33,6 @@ export type Lead = {
   notes?: string
   created_at?: string
   updated_at?: string
-  // from v_active_queue view only
   position?: number
   dynamic_queue_rank?: number
   follow_up_due?: boolean
