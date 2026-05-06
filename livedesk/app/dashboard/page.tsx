@@ -15,21 +15,25 @@ export default function Dashboard() {
   const [activeRoom, setActiveRoom] = useState<RoomType>('MAIN')
 
   const renderRoom = () => {
-    switch (activeRoom) {
-      case 'MAIN':      return <MainLeads />
-      case 'WAITING':   return <WaitingRoom />
-      case 'SCHEDULED': return <ScheduledRoom />
-      case 'FIXED':     return <FixedRoom />
-      case 'BLOCKED':   return <BlockedRoom />
-      case 'WASTE':     return <WasteRoom />
-      default:          return <MainLeads />
-    }
+    if (activeRoom === 'MAIN') return <MainLeads />
+    if (activeRoom === 'WAITING') return <WaitingRoom />
+    if (activeRoom === 'SCHEDULED') return <ScheduledRoom />
+    if (activeRoom === 'FIXED') return <FixedRoom />
+    if (activeRoom === 'BLOCKED') return <BlockedRoom />
+    if (activeRoom === 'WASTE') return <WasteRoom />
+
+    return <MainLeads />
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
       <Header />
-      <RoomTabs activeRoom={activeRoom} setActiveRoom={setActiveRoom} />
+
+      <RoomTabs
+        activeRoom={activeRoom}
+        setActiveRoom={setActiveRoom}
+      />
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
         {renderRoom()}
       </main>
