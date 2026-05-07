@@ -1,3 +1,4 @@
+export type RoomCounts = Record<string, number>
 export type RoomType = 'MAIN' | 'WAITING' | 'SCHEDULED' | 'FIXED' | 'BLOCKED' | 'WASTE'
 
 export type Lead = {
