@@ -26,6 +26,9 @@ export default function Dashboard() {
     if (!authLoading && !user) {
       router.push('/login')
     }
+    if (!authLoading && user && !user.user_metadata?.onboarding_complete) {
+      router.push('/onboarding')
+    }
   }, [user, authLoading, router])
 
   // ── Fetch live room counts ──
@@ -68,6 +71,7 @@ export default function Dashboard() {
 
   // ── Not logged in — show nothing while redirecting ──
   if (!user) return null
+  if (user && !user.user_metadata?.onboarding_complete) return null
 
   const renderRoom = () => {
     switch (activeRoom) {
